@@ -1,0 +1,33 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "coinranking",
+  "version": "0.1.0",
+  "description": "Write correct code against the Coinranking crypto API: prices, price history, market data, exchanges, DEXs, futures and technical indicators for every coin.",
+  "author": {
+    "name": "Coinranking",
+    "url": "https://coinranking.com/api?utm_source=codex-plugin&utm_medium=plugin"
+  },
+  "homepage": "https://coinranking.com/api?utm_source=codex-plugin&utm_medium=plugin",
+  "repository": "https://github.com/coinranking/coinranking-ai-plugins",
+  "license": "MIT",
+  "keywords": ["crypto", "cryptocurrency", "prices", "market-data", "bitcoin", "api", "coinranking"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Coinranking API",
+        "shortDescription": "Build with live and historical crypto prices",
+        "longDescription": "Helps you write correct code against the Coinranking API: coin prices, price history, market caps, exchanges, DEXs, futures and technical indicators, with the right endpoints, coin UUIDs, pagination, plan limits and error handling.",
+        "developerName": "Coinranking",
+        "category": "Developer Tools",
+        "capabilities": ["Read"],
+        "websiteURL": "https://coinranking.com/api?utm_source=codex-plugin&utm_medium=plugin",
+        "privacyPolicyURL": "https://support.coinranking.com/article/78-privacy-policy",
+        "termsOfServiceURL": "https://support.coinranking.com/article/98-terms-conditions",
+        "defaultPrompt": [
+          "Build a crypto price tracker with live prices from Coinranking.",
+          "Add a 30-day Bitcoin price chart using the Coinranking API."
+        ]
+      }
+    }
+  }
+}

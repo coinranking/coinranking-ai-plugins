@@ -7,7 +7,7 @@
     "url": "https://coinranking.com/api?utm_source=claude-plugin&utm_medium=plugin"
   },
   "homepage": "https://coinranking.com/api?utm_source=claude-plugin&utm_medium=plugin",
-  "repository": "https://github.com/coinranking/coinranking-claude-plugin",
+  "repository": "https://github.com/coinranking/coinranking-ai-plugins",
   "license": "MIT",
   "keywords": ["crypto", "cryptocurrency", "prices", "market-data", "bitcoin", "api", "coinranking"],
   "network": {
