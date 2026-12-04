@@ -1,0 +1,15 @@
+{
+  "name": "coinranking",
+  "description": "Official Coinranking plugins for Claude Code",
+  "owner": {
+    "name": "Coinranking",
+    "url": "https://coinranking.com/api?utm_source=claude-plugin&utm_medium=marketplace"
+  },
+  "plugins": [
+    {
+      "name": "coinranking",
+      "source": "./plugins/coinranking",
+      "description": "Build with the Coinranking crypto API: live and historical prices for every coin, exchanges, DEXs, futures and indicators."
+    }
+  ]
+}
