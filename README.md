@@ -39,6 +39,10 @@ Then get a free API key (20,000 credits a month, no credit card) at [account.coi
 
 A Coinranking MCP server, so the agent can also fetch live data directly, is planned for a later version of this plugin.
 
+## Data and privacy
+
+The plugin itself sends nothing anywhere. Code your agent writes with it, and API calls it makes on your request, go to `api.coinranking.com` with your own `COINRANKING_API_KEY`. Those requests fall under Coinranking's [privacy policy](https://support.coinranking.com/article/78-privacy-policy) and [terms](https://support.coinranking.com/article/98-terms-conditions). The plugin doesn't read or store personal data.
+
 ## Links
 
 - [API documentation](https://coinranking.com/api/documentation?utm_source=github&utm_medium=ai-plugins)
