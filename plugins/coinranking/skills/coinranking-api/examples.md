@@ -166,7 +166,7 @@ The browser calls `/api/prices`. Show "Data from Coinranking" with a link near t
 
 ### Live prices over Server-Sent Events (server-side)
 
-Fetch current prices over REST first, since a stream only sends changes. Reconnects with backoff, and stops on errors that a retry won't fix.
+Fetch current prices over REST on start so the page isn't empty while the stream connects. Reconnects with backoff, and stops on errors that a retry won't fix.
 
 ```js
 const uuids = ['Qwsogvtv82FCd', 'razxDUgYGNAdQ'];

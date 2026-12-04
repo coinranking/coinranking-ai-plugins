@@ -128,7 +128,7 @@ Use cursors. Request without `cursor`, then pass `pagination.nextCursor` as `cur
 - Up to 100 `currency-uuids[]` per connection, or `list=all`.
 - Leave `throttle` out to get the plan's fastest interval. A faster value than the plan allows (Free 60s) is rejected with `THROTTLE_NOT_ALLOWED`.
 - Prices and volumes are in **USD only**. For other currencies, convert with a REST price fetched with `referenceCurrencyUuid`.
-- A stream sends no current values on connect: fetch REST once first. The first message is `{"type": "confirmation", ...}`, then `{"type": "rate", "currencyUuid", "price", "volume"}`.
+- Don't wait on the stream for first values: fetch REST once on start so prices show at once. The first message is `{"type": "confirmation", ...}`, then `{"type": "rate", "currencyUuid", "price", "volume"}`.
 - Streams end on server deploys and don't replay missed messages. Reconnect with backoff, but stop on 401, 403 or `credits_exhausted` (WebSocket close code 4008).
 - Browser `EventSource` and `WebSocket` can't send headers, and a key in a URL is public. Run the stream on your server and forward it to the browser.
 
