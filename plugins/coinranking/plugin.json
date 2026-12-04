@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "coinranking",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Write correct code against the Coinranking crypto API: prices, price history, market data, exchanges, DEXs, futures and technical indicators for every coin.",
   "author": {
     "name": "Coinranking",
