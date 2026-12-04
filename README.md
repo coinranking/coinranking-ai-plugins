@@ -57,7 +57,7 @@ A Coinranking MCP server, so the agent can also fetch live data directly, is pla
 
 - Plan access in `endpoints.md` comes from the API's operation access configuration (`database/seeds/accounts/fixtures/operation-access-proposal.json` in the hub repo). Regenerate it when plans change.
 - Tracking: links in the shared skill use `utm_source=ai-plugin`; listing links use `claude-plugin` or `codex-plugin`; this README uses `github`.
-- Claude Code: `.claude-plugin/plugin.json` sets no `version`, so every commit to `main` reaches Claude users automatically.
+- Claude Code: bump `version` in `plugins/coinranking/.claude-plugin/plugin.json` on every change. Installs and the Claude directory pick up a new version, not plain commits. The listing icon is `.claude-plugin/icon.png` and is fixed after the first directory submission.
 - Codex: bump `version` in `plugins/coinranking/plugin.json` on every change, so Codex installs pick it up.
 - OpenAI's public directory can't add an MCP server to a skills-only plugin later. Submit there only once the MCP server is included.
 - Validate before pushing: `claude plugin validate .`

@@ -1,5 +1,6 @@
 {
   "name": "coinranking",
+  "version": "1.0.0",
   "displayName": "Coinranking API",
   "description": "Write correct code against the Coinranking crypto API: prices, price history, market data, exchanges, DEXs, futures and technical indicators for every coin.",
   "author": {
@@ -9,10 +10,15 @@
   "homepage": "https://coinranking.com/api?utm_source=claude-plugin&utm_medium=plugin",
   "repository": "https://github.com/coinranking/coinranking-ai-plugins",
   "license": "MIT",
-  "keywords": ["crypto", "cryptocurrency", "prices", "market-data", "bitcoin", "api", "coinranking"],
-  "network": {
-    "hosts": ["api.coinranking.com", "coinranking.com"]
-  },
+  "keywords": [
+    "crypto",
+    "cryptocurrency",
+    "prices",
+    "market-data",
+    "bitcoin",
+    "api",
+    "coinranking"
+  ],
   "documentationUrl": "https://coinranking.com/api/documentation?utm_source=claude-plugin&utm_medium=plugin",
   "supportUrl": "https://support.coinranking.com",
   "privacyPolicyUrl": "https://support.coinranking.com/article/78-privacy-policy",
