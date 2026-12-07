@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "coinranking": {
+      "type": "http",
+      "url": "https://mcp.coinranking.com/mcp"
+    }
+  }
+}
