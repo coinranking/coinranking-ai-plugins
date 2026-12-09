@@ -24,7 +24,7 @@
       "interface": {
         "displayName": "Coinranking",
         "shortDescription": "Live crypto prices and data",
-        "longDescription": "Look up live and historical crypto market data from Coinranking: prices for every coin, price history, market caps, rankings, trending coins, categories and global market stats, plus candles, exchanges and technical indicators on the Growth plan. Sign in with your Coinranking account; the tools only read market data. The plugin also helps you write correct code against the Coinranking API, with the right endpoints, coin UUIDs, pagination, plan limits and error handling.",
+        "longDescription": "Look up live and historical crypto market data from Coinranking: prices for every coin, price history, market caps, rankings, trending coins, categories and global market stats. Elite adds all history back to 2010, candles, technical indicators, the Fear and Greed Index and exchanges. Sign in with your Coinranking account; the tools only read market data. The plugin also helps you write correct code against the Coinranking API, with the right endpoints, coin UUIDs, pagination, plan limits and error handling.",
         "developerName": "Coinranking",
         "category": "Finance",
         "capabilities": [
