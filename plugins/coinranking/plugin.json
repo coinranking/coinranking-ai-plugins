@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "coinranking",
-  "version": "0.4.0",
+  "version": "0.4.2",
   "description": "Live crypto market data and correct code for the Coinranking API: prices, price history, market caps, exchanges, DEXs, futures and technical indicators for every coin.",
   "author": {
     "name": "Coinranking",
@@ -24,7 +24,7 @@
       "interface": {
         "displayName": "Coinranking",
         "shortDescription": "Live crypto prices and data",
-        "longDescription": "Look up live and historical crypto market data from Coinranking: prices for every coin, price history, market caps, rankings, trending coins, categories and global market stats. Elite adds all history back to 2010, candles, technical indicators, the Fear and Greed Index and exchanges. Sign in with your Coinranking account; the tools only read market data. The plugin also helps you write correct code against the Coinranking API, with the right endpoints, coin UUIDs, pagination, plan limits and error handling.",
+        "longDescription": "Look up live and historical crypto market data from Coinranking: prices for every coin, price history, market caps, rankings, trending coins, categories and global market stats. Depending on your account, it also covers all history back to 2010, candles, technical indicators, the Fear and Greed Index and exchanges. Sign in with your Coinranking account; the tools only read market data. The plugin also helps you write correct code against the Coinranking API, with the right endpoints, coin UUIDs, pagination, rate limits and error handling.",
         "developerName": "Coinranking",
         "category": "Finance",
         "capabilities": [
