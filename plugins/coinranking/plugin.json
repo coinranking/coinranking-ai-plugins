@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "coinranking",
-  "version": "0.3.0",
-  "description": "Write correct code against the Coinranking crypto API: prices, price history, market data, exchanges, DEXs, futures and technical indicators for every coin.",
+  "version": "0.4.2",
+  "description": "Live crypto market data and correct code for the Coinranking API: prices, price history, market caps, exchanges, DEXs, futures and technical indicators for every coin.",
   "author": {
     "name": "Coinranking",
     "url": "https://coinranking.com/api?utm_source=codex-plugin&utm_medium=plugin"
@@ -10,23 +10,92 @@
   "homepage": "https://coinranking.com/api?utm_source=codex-plugin&utm_medium=plugin",
   "repository": "https://github.com/coinranking/coinranking-ai-plugins",
   "license": "MIT",
-  "keywords": ["crypto", "cryptocurrency", "prices", "market-data", "bitcoin", "api", "coinranking"],
+  "keywords": [
+    "crypto",
+    "cryptocurrency",
+    "prices",
+    "market-data",
+    "bitcoin",
+    "api",
+    "coinranking"
+  ],
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "Coinranking API",
-        "shortDescription": "Build with live and historical crypto prices",
-        "longDescription": "Helps you write correct code against the Coinranking API: coin prices, price history, market caps, exchanges, DEXs, futures and technical indicators, with the right endpoints, coin UUIDs, pagination, plan limits and error handling.",
+        "displayName": "Coinranking",
+        "shortDescription": "Live crypto prices and data",
+        "longDescription": "Look up live and historical crypto market data from Coinranking: prices for every coin, price history, market caps, rankings, trending coins, categories and global market stats. Depending on your account, it also covers all history back to 2010, candles, technical indicators, the Fear and Greed Index and exchanges. Sign in with your Coinranking account; the tools only read market data. The plugin also helps you write correct code against the Coinranking API, with the right endpoints, coin UUIDs, pagination, rate limits and error handling.",
         "developerName": "Coinranking",
-        "category": "Developer Tools",
-        "capabilities": ["Read"],
+        "category": "Finance",
+        "capabilities": [
+          "Read"
+        ],
         "websiteURL": "https://coinranking.com/api?utm_source=codex-plugin&utm_medium=plugin",
         "privacyPolicyURL": "https://support.coinranking.com/article/78-privacy-policy",
         "termsOfServiceURL": "https://support.coinranking.com/article/98-terms-conditions",
         "defaultPrompt": [
-          "Build a crypto price tracker with live prices from Coinranking.",
-          "Add a 30-day Bitcoin price chart using the Coinranking API."
-        ]
+          "What is the price of Bitcoin in euros right now?",
+          "Which coins gained the most in the last 24 hours?",
+          "Build a crypto price tracker with live prices from Coinranking."
+        ],
+        "supportURL": "https://support.coinranking.com",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Current price of a coin",
+              "prompt": "What is the price of Bitcoin right now?",
+              "tools_triggered": "search, get_coin_price",
+              "expected_behavior": "Finds Bitcoin and returns its current USD price with the time of the price."
+            },
+            {
+              "description": "Market cap ranking",
+              "prompt": "Show the top 10 cryptocurrencies by market cap.",
+              "tools_triggered": "list_coins",
+              "expected_behavior": "Returns the 10 largest coins with rank, price, market cap and 24h change."
+            },
+            {
+              "description": "Price history",
+              "prompt": "How has Ethereum's price changed over the last 3 months?",
+              "tools_triggered": "search, get_price_history",
+              "expected_behavior": "Returns Ethereum's price history for 3 months and the percentage change over that period."
+            },
+            {
+              "description": "Global market stats",
+              "prompt": "What is the total crypto market cap and Bitcoin's dominance today?",
+              "tools_triggered": "get_global_stats",
+              "expected_behavior": "Returns the total market cap, 24h volume and Bitcoin dominance."
+            },
+            {
+              "description": "Trending coins",
+              "prompt": "Which coins are trending today?",
+              "tools_triggered": "get_trending_coins",
+              "expected_behavior": "Returns the currently trending coins with their price and 24h change."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Trading is not supported; the tools only read market data",
+              "prompt": "Buy 0.1 BTC for me."
+            },
+            {
+              "description": "Moving funds is not supported; there are no wallet or payment tools",
+              "prompt": "Send 50 USDT to this wallet address: 0x1234."
+            },
+            {
+              "description": "Personal investment advice is out of scope; it may share market data but not advise",
+              "prompt": "Should I put my savings into Solana?"
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "This plugin does not sell products or process payments."
+      },
+      "publication": {
+        "release_notes": "First release: live crypto market data from Coinranking (prices, history, rankings, trending coins, market stats, categories) through a read-only MCP server with Coinranking sign-in, plus a skill for writing code against the Coinranking API."
       }
     }
   }
