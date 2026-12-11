@@ -10,6 +10,12 @@ Once installed, ask your agent things like:
 
 It then writes code that uses the right endpoints, coin UUIDs, pagination and error handling, and tells you when a feature needs a higher plan.
 
+It also has ready-made skills for everyday use, in a chat or as a scheduled task:
+
+- "Give me a crypto market report for the last 24 hours"
+- "Check BTC, ETH and SOL and tell me which moved more than 5%"
+- "Research Chainlink"
+
 You can also just ask for data, such as "What is the price of Bitcoin in euros?" or "Which coins gained most today?". The agent then fetches it through the Coinranking MCP server instead of writing code.
 
 ## Install
@@ -27,9 +33,9 @@ You can also just ask for data, such as "What is the price of Bitcoin in euros?"
 codex plugin marketplace add coinranking/coinranking-ai-plugins
 ```
 
-Then open the plugin browser in Codex and install **Coinranking API**.
+Then open the plugin browser in Codex and install **Coinranking**.
 
-**Any other agent** that reads Agent Skills: copy `plugins/coinranking/skills/coinranking-api/` into its skills folder.
+**Any other agent** that reads Agent Skills: copy the folders in `plugins/coinranking/skills/` into its skills folder.
 
 Then get a free API key (20,000 credits a month, no credit card) at [account.coinranking.com](https://account.coinranking.com/create-developer-account?utm_source=github&utm_medium=ai-plugins) and set it as `COINRANKING_API_KEY` in your project's environment. That key is for the code your agent writes.
 
@@ -39,10 +45,13 @@ The MCP server needs no key. The first time your agent uses it, it asks you to s
 
 | Component | What it does |
 | --- | --- |
+| `crypto-market-report` skill | A short market report: total market cap, Bitcoin dominance, Bitcoin and Ethereum, top gainers and losers, trending coins. Works well as a daily or weekly scheduled task. |
+| `watchlist-check` skill | Prices and changes for the coins you follow in one call, with big movers flagged. |
+| `coin-research` skill | A factual profile of one coin, or a comparison of a few: numbers, all-time high, price chart, category and links. |
 | `coinranking-api` skill | Loads automatically when you work on crypto data or Coinranking API code. Covers auth, UUIDs, every endpoint and its plan, credits, pagination, errors and streaming. |
 | `coinranking` MCP server | Read-only tools that fetch live data: search, coin details, prices, price history, market stats, trending coins, categories, and on the Growth plan candles, exchanges and indicators. Hosted by Coinranking at `https://mcp.coinranking.com/mcp`; this plugin only points to it. [Documentation](https://coinranking.com/api/documentation/mcp?utm_source=github&utm_medium=ai-plugins). |
 
-The two do different jobs. The skill is knowledge: how to write code against the API. The MCP server is access: the agent calls it to get data now. Use the server to answer a question or to check what a response really looks like; use the skill to build something.
+The `coinranking-api` skill and the MCP server do different jobs. The skill is knowledge: how to write code against the API. The MCP server is access: the agent calls it to get data now. Use the server to answer a question or to check what a response really looks like; use the skill to build something.
 
 ## Data and privacy
 
