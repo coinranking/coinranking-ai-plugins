@@ -9,7 +9,7 @@
     {
       "name": "coinranking",
       "source": "./plugins/coinranking",
-      "description": "Build with the Coinranking crypto API: live and historical prices for every coin, exchanges, DEXs, futures and indicators."
+      "description": "Build with the Coinranking crypto API: Bitcoin price, crypto prices, price history, market caps, exchanges, DEXs and indicators for every coin. For apps, bots and crypto data automation."
     }
   ]
 }
