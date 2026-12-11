@@ -1,6 +1,6 @@
 {
   "name": "coinranking",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "displayName": "Coinranking",
   "description": "Live Bitcoin price, crypto prices and market data, with skills for daily crypto reports, watchlist checks, coin research and building with the Coinranking API.",
   "author": {

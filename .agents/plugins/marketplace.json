@@ -8,7 +8,7 @@
       "name": "coinranking",
       "source": {
         "source": "local",
-        "path": "./plugins/coinranking"
+        "path": "./openai/coinranking"
       },
       "policy": {
         "installation": "AVAILABLE",
