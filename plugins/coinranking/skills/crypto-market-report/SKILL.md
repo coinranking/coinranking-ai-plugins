@@ -45,4 +45,4 @@ Stick to the data. Don't predict prices or tell the user to buy or sell.
 
 ## As a scheduled task
 
-When the user wants this every day or week, suggest setting it up as a scheduled task in Claude, with a prompt such as "Give me a crypto market report for the last 24 hours, plus my coins: BTC, ETH, SOL". The report then arrives without them asking.
+When the user wants this every day or week, suggest setting it up as a scheduled task, with a prompt such as "Give me a crypto market report for the last 24 hours, plus my coins: BTC, ETH, SOL". The report then arrives without them asking.

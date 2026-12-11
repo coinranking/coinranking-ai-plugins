@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "coinranking",
-  "version": "0.4.2",
-  "description": "Live crypto market data and correct code for the Coinranking API: prices, price history, market caps, exchanges, DEXs, futures and technical indicators for every coin.",
+  "version": "0.5.0",
+  "description": "Live Bitcoin price, crypto prices, price history and market data from Coinranking, with skills for daily crypto reports, watchlist checks, coin research and building with the Coinranking API.",
   "author": {
     "name": "Coinranking",
     "url": "https://coinranking.com/api?utm_source=codex-plugin&utm_medium=plugin"
@@ -11,20 +11,29 @@
   "repository": "https://github.com/coinranking/coinranking-ai-plugins",
   "license": "MIT",
   "keywords": [
-    "crypto",
-    "cryptocurrency",
-    "prices",
-    "market-data",
     "bitcoin",
-    "api",
+    "bitcoin-price",
+    "crypto",
+    "crypto-prices",
+    "cryptocurrency",
+    "ethereum",
+    "market-data",
+    "market-cap",
+    "price-history",
+    "crypto-api",
+    "trending",
+    "watchlist",
+    "crypto-report",
+    "scheduled-tasks",
+    "automation",
     "coinranking"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Coinranking",
-        "shortDescription": "Live crypto prices and data",
-        "longDescription": "Look up live and historical crypto market data from Coinranking: prices for every coin, price history, market caps, rankings, trending coins, categories and global market stats. Depending on your account, it also covers all history back to 2010, candles, technical indicators, the Fear and Greed Index and exchanges. Sign in with your Coinranking account; the tools only read market data. The plugin also helps you write correct code against the Coinranking API, with the right endpoints, coin UUIDs, pagination, rate limits and error handling.",
+        "shortDescription": "Bitcoin and crypto prices",
+        "longDescription": "Get the live Bitcoin price, crypto prices, price history and market data for every coin from Coinranking: market caps, rankings, top gainers and losers, trending coins, categories and global market stats. Ask for a daily crypto market report, check the coins on your watchlist for big moves, or research a coin with a price chart. Set the report or watchlist check up as a scheduled task and it arrives every morning or week without asking. Depending on your account, it also covers all history back to 2010, candles, technical indicators, the Fear and Greed Index and exchanges. Sign in with your Coinranking account; the tools only read market data. Developers also get help writing correct code against the Coinranking API, with the right endpoints, coin UUIDs, pagination, rate limits and error handling.",
         "developerName": "Coinranking",
         "category": "Finance",
         "capabilities": [
@@ -34,9 +43,9 @@
         "privacyPolicyURL": "https://support.coinranking.com/article/78-privacy-policy",
         "termsOfServiceURL": "https://support.coinranking.com/article/98-terms-conditions",
         "defaultPrompt": [
-          "What is the price of Bitcoin in euros right now?",
-          "Which coins gained the most in the last 24 hours?",
-          "Build a crypto price tracker with live prices from Coinranking."
+          "What is the Bitcoin price in euros right now?",
+          "Give me a crypto market report for the last 24 hours.",
+          "Check BTC, ETH and SOL and tell me which moved more than 5% today."
         ],
         "supportURL": "https://support.coinranking.com",
         "composerIcon": "./assets/icon.png",
@@ -95,7 +104,7 @@
         "commerce_description": "This plugin does not sell products or process payments."
       },
       "publication": {
-        "release_notes": "First release: live crypto market data from Coinranking (prices, history, rankings, trending coins, market stats, categories) through a read-only MCP server with Coinranking sign-in, plus a skill for writing code against the Coinranking API."
+        "release_notes": "Adds three skills for everyday use: a crypto market report, a watchlist check that flags big movers, and coin research with a price chart. The report and watchlist check also work as scheduled tasks. Includes live crypto market data from Coinranking through a read-only MCP server with Coinranking sign-in, and a skill for writing code against the Coinranking API."
       }
     }
   }
