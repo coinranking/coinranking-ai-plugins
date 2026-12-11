@@ -32,4 +32,4 @@ Stick to the data. Don't tell the user to buy, sell or hold.
 
 ## As a scheduled task
 
-For a daily or weekly check, suggest a scheduled task in Claude with the coins and threshold in its prompt, for example "Check BTC, ETH, SOL and LINK for the last 24 hours and tell me which moved more than 5%". Note that this checks at set times; it can't alert the moment a price crosses a level.
+For a daily or weekly check, suggest a scheduled task with the coins and threshold in its prompt, for example "Check BTC, ETH, SOL and LINK for the last 24 hours and tell me which moved more than 5%". Note that this checks at set times; it can't alert the moment a price crosses a level.
