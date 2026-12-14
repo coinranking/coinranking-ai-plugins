@@ -16,7 +16,7 @@ A factual profile of one coin, or a side-by-side of a few.
 
 ## If the tools are missing
 
-This skill needs the Coinranking tools (`search`, `list_coins` and the others). If they aren't available, don't guess prices or use old numbers. Tell the user to add the Coinranking connector: in Claude under Settings > Connectors, or in Claude Code with `claude mcp add --transport http coinranking https://mcp.coinranking.com/mcp` and then `/mcp` to sign in. Then ask again.
+This skill needs the Coinranking tools (`search`, `list_coins` and the others). If they aren't available, don't guess prices or use old numbers. Tell the user to add the Coinranking connector from the Claude directory and sign in to their Coinranking account, then ask again.
 
 ## Steps
 
