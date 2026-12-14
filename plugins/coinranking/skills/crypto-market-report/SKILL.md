@@ -17,7 +17,7 @@ A short, factual overview of the crypto market from the Coinranking tools. It wo
 
 ## If the tools are missing
 
-This skill needs the Coinranking tools (`search`, `list_coins` and the others). If they aren't available, don't guess prices or use old numbers. Tell the user to add the Coinranking connector from the Claude directory and sign in to their Coinranking account, then ask again.
+This skill needs the Coinranking tools (`search`, `list_coins` and the others). If they aren't available, don't guess prices or use old numbers. Tell the user to add the [Coinranking connector](https://claude.ai/directory/coinranking) from the Claude directory and sign in to their Coinranking account, then ask again.
 
 ## Period
 
