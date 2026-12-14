@@ -25,7 +25,10 @@ You can also just ask for data, such as "What is the price of Bitcoin in euros?"
 ```
 /plugin marketplace add coinranking/coinranking-ai-plugins
 /plugin install coinranking@coinranking
+claude mcp add --transport http coinranking https://mcp.coinranking.com/mcp
 ```
+
+The second command adds the Coinranking MCP server, which the everyday skills use for live data. In Claude (web, desktop and Cowork), add the [Coinranking connector](https://claude.ai/directory) instead.
 
 **OpenAI Codex**
 
@@ -49,7 +52,7 @@ The MCP server needs no key. The first time your agent uses it, it asks you to s
 | `watchlist-check` skill | Prices and changes for the coins you follow in one call, with big movers flagged. |
 | `coin-research` skill | A factual profile of one coin, or a comparison of a few: numbers, all-time high, price chart, category and links. |
 | `coinranking-api` skill | Loads automatically when you work on crypto data or Coinranking API code. Covers auth, UUIDs, every endpoint and its plan, credits, pagination, errors and streaming. |
-| `coinranking` MCP server | Read-only tools that fetch live data: search, coin details, prices, price history, market stats, trending coins, categories, and on the Growth plan candles, exchanges and indicators. Hosted by Coinranking at `https://mcp.coinranking.com/mcp`; this plugin only points to it. [Documentation](https://coinranking.com/api/documentation/mcp?utm_source=github&utm_medium=ai-plugins). |
+| `coinranking` MCP server | Read-only tools that fetch live data: search, coin details, prices, price history, market stats, trending coins, categories, and on the Growth plan candles, exchanges and indicators. Hosted by Coinranking at `https://mcp.coinranking.com/mcp`. In Claude it's the Coinranking connector, which you add next to this plugin; in Codex and ChatGPT the plugin brings it along. [Documentation](https://coinranking.com/api/documentation/mcp?utm_source=github&utm_medium=ai-plugins). |
 
 The `coinranking-api` skill and the MCP server do different jobs. The skill is knowledge: how to write code against the API. The MCP server is access: the agent calls it to get data now. Use the server to answer a question or to check what a response really looks like; use the skill to build something.
 
@@ -74,7 +77,6 @@ All of these requests fall under Coinranking's [privacy policy](https://support.
 | `.claude-plugin/marketplace.json` | Claude Code marketplace |
 | `.agents/plugins/marketplace.json` | Codex and ChatGPT marketplace |
 | `plugins/coinranking/.claude-plugin/plugin.json` | Claude Code plugin manifest |
-| `plugins/coinranking/.mcp.json` | Claude Code: the MCP server the plugin brings along |
 | `plugins/coinranking/skills/` | Both (the OpenAI folder links to it) |
 | `openai/coinranking/plugin.json` | Portable Agent Plugins manifest, with OpenAI listing details under `extensions.com.openai` |
 | `openai/coinranking/mcp.json` | Codex and ChatGPT: the MCP server with OAuth details |
@@ -86,8 +88,8 @@ All of these requests fall under Coinranking's [privacy policy](https://support.
 - Claude Code: bump `version` in `plugins/coinranking/.claude-plugin/plugin.json` on every change. Installs and the Claude directory pick up a new version, not plain commits. The listing icon is `.claude-plugin/icon.png` and is fixed after the first directory submission.
 - Codex and ChatGPT: bump `version` in `openai/coinranking/plugin.json` on every change, so Codex installs pick it up. For an upload to OpenAI, zip the contents of `openai/coinranking/` with the skills link followed (`cd openai/coinranking && zip -r ../../coinranking.zip .`).
 - Keep the OpenAI files out of `plugins/coinranking/`: the Claude directory checks that folder and refuses `mcp.json` there, because Claude Code could load it as settings.
-- The MCP server itself lives in the hub repo (`mcp/`) and runs at `mcp.coinranking.com`. `.mcp.json` holds only its URL, so a change to the tools reaches plugin users without a new plugin version. Sign-in is OAuth; no key belongs in this repo.
-- In Claude's directory the server is a submission of its own ("MCP connector"), next to this plugin bundle. Submit both from the same organization and pair the two listings.
+- The MCP server itself lives in the hub repo (`mcp/`) and runs at `mcp.coinranking.com`. Sign-in is OAuth; no key belongs in this repo.
+- Keep the MCP server out of the Claude plugin (no `.mcp.json` in `plugins/coinranking/`). Claude's directory refuses plugins that bring a server with sign-in unless a person approves them, and the server is already listed there as the Coinranking connector. Pair the plugin and connector listings in the directory portal.
 - OpenAI's public directory can't add an MCP server to a skills-only plugin later. Submit there only once the MCP server is included.
 - Validate before pushing: `claude plugin validate .`
 

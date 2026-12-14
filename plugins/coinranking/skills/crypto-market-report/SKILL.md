@@ -15,6 +15,10 @@ when_to_use: >-
 
 A short, factual overview of the crypto market from the Coinranking tools. It works the same in a chat and in a scheduled task. Each tool call counts as one API request on the user's plan, so a report uses about six.
 
+## If the tools are missing
+
+This skill needs the Coinranking tools (`search`, `list_coins` and the others). If they aren't available, don't guess prices or use old numbers. Tell the user to add the Coinranking connector: in Claude under Settings > Connectors, or in Claude Code with `claude mcp add --transport http coinranking https://mcp.coinranking.com/mcp` and then `/mcp` to sign in. Then ask again.
+
 ## Period
 
 Use 24h for a daily or "today" report, 7d for a weekly one. If the user asked for something else ("since Friday", "this month"), pick the closest `timePeriod`. Use the same period for every call.
