@@ -14,6 +14,10 @@ when_to_use: >-
 
 Live price and change for a list of coins, with the big movers called out.
 
+## If the tools are missing
+
+This skill needs the Coinranking tools (`search`, `list_coins` and the others). If they aren't available, don't guess prices or use old numbers. Tell the user to add the Coinranking connector: in Claude under Settings > Connectors, or in Claude Code with `claude mcp add --transport http coinranking https://mcp.coinranking.com/mcp` and then `/mcp` to sign in. Then ask again.
+
 ## Steps
 
 1. **Get the coins.** Use the coins the user named. If they said "my coins" without naming them, ask once, and suggest they put the list in the prompt (or in a scheduled task) so you don't have to ask again.
