@@ -25,10 +25,9 @@ You can also just ask for data, such as "What is the price of Bitcoin in euros?"
 ```
 /plugin marketplace add coinranking/coinranking-ai-plugins
 /plugin install coinranking@coinranking
-claude mcp add --transport http coinranking https://mcp.coinranking.com/mcp
 ```
 
-The second command adds the Coinranking MCP server, which the everyday skills use for live data. In Claude (web, desktop and Cowork), add the [Coinranking connector](https://claude.ai/directory) instead.
+The everyday skills get their live data from the [Coinranking connector](https://claude.ai/directory/coinranking). Add it from the Claude directory and sign in to your Coinranking account; it then works in Claude Code as well as in Claude on the web, desktop and Cowork.
 
 **OpenAI Codex**
 
