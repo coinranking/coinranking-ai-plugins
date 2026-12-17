@@ -38,7 +38,7 @@
     "com.openai": {
       "interface": {
         "displayName": "Coinranking: Crypto Prices",
-        "shortDescription": "Live Bitcoin prices, charts and reports",
+        "shortDescription": "Live Bitcoin prices and charts",
         "longDescription": "Ask about any coin and get the live price, a chart and the key numbers from Coinranking. Coinranking has tracked crypto prices since 2017 and covers more than a million coins, from Bitcoin and Ethereum to new altcoins and memecoins.\n\nCheck the Bitcoin price in your own currency, see how a coin moved over a day, a year or since launch, and find today's top gainers, losers and trending coins. Look up the market cap, rank, supply and all-time high of any coin, or see the total crypto market cap and Bitcoin dominance.\n\nAsk for a crypto market report and get a short summary of what moved. Give ChatGPT the coins you follow and it tells you which ones moved most, or ask it to research one coin and get a clear profile with a price chart. Make the report or the watchlist check a scheduled task and it arrives every morning.\n\nDepending on your Coinranking account, you also get price history back to 2010, technical indicators, candles and the Fear and Greed Index. Sign in with your Coinranking account to connect. Coinranking only reads market data: it can't trade, move funds or see your wallets.",
         "developerName": "Coinranking",
         "category": "Finance",
