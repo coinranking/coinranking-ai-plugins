@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "coinranking",
   "version": "0.6.0",
-  "description": "Live Bitcoin and crypto prices, charts, daily market reports and watchlist checks from Coinranking, plus a skill for building with the Coinranking API.",
+  "description": "Live Bitcoin and crypto prices, charts, market reports, watchlist and portfolio checks and technical analysis from Coinranking, plus a skill for building with the Coinranking API.",
   "author": {
     "name": "Coinranking",
     "url": "https://coinranking.com/api?utm_source=codex-plugin&utm_medium=plugin"
@@ -32,14 +32,21 @@
     "crypto-charts",
     "top-gainers",
     "bitcoin-dominance",
-    "fear-and-greed"
+    "fear-and-greed",
+    "portfolio",
+    "crypto-converter",
+    "technical-analysis",
+    "rsi",
+    "macd",
+    "sentiment",
+    "new-coins"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Coinranking: Crypto Prices",
         "shortDescription": "Live crypto and Bitcoin prices",
-        "longDescription": "Ask about any coin and get the live price, a chart and the key numbers from Coinranking. Coinranking has tracked crypto prices since 2017 and covers more than a million coins, from Bitcoin and Ethereum to new altcoins and memecoins.\n\nCheck the Bitcoin price in your own currency, see how a coin moved over a day, a year or since launch, and find today's top gainers, losers and trending coins. Look up the market cap, rank, supply and all-time high of any coin, or see the total crypto market cap and Bitcoin dominance.\n\nAsk for a crypto market report and get a short summary of what moved. Give ChatGPT the coins you follow and it tells you which ones moved most, or ask it to research one coin and get a clear profile with a price chart. Make the report or the watchlist check a scheduled task and it arrives every morning.\n\nDepending on your Coinranking account, you also get price history back to 2010, technical indicators, candles and the Fear and Greed Index. Sign in with your Coinranking account to connect. Coinranking only reads market data: it can't trade, move funds or see your wallets.",
+        "longDescription": "Live prices, charts and market data for more than a million coins, from Bitcoin and Ethereum to the newest altcoins and memecoins that most crypto sites don't list yet. Coinranking has tracked crypto prices since 2017, with history back to 2010, and shows any price in your own currency.\n\nCheck the Bitcoin price in your own currency, see how a coin moved over a day, a year or since launch, and find today's top gainers, losers, trending coins and new listings. Look up the market cap, rank, supply and all-time high of any coin, or see the total crypto market cap and Bitcoin dominance.\n\nAsk for a crypto market report with prices, gainers and market sentiment from the Fear and Greed Index. Type in what you hold and see what your crypto is worth in any currency, without connecting a wallet. Check the coins you follow for big moves, research one coin with a price chart, or get a technical analysis with RSI, MACD and moving averages. Make the report or the watchlist check a scheduled task and it arrives every morning.\n\nSome data, like technical indicators, the Fear and Greed Index and full price history back to 2010, depends on your Coinranking account. Sign in with your Coinranking account to connect. Coinranking only reads market data: it can't trade, move funds or see your wallets.",
         "developerName": "Coinranking",
         "category": "Finance",
         "capabilities": [
@@ -50,8 +57,8 @@
         "termsOfServiceURL": "https://support.coinranking.com/article/98-terms-conditions",
         "defaultPrompt": [
           "What's the Bitcoin price right now? Show me the 30-day chart.",
-          "Give me today's crypto market report with the top gainers and losers.",
-          "Check BTC, ETH and SOL every morning and tell me if one moved more than 5%."
+          "Give me today's crypto market report with the top gainers and the Fear and Greed Index.",
+          "What are my 0.5 BTC and 2 ETH worth in euros?"
         ],
         "supportURL": "https://support.coinranking.com",
         "composerIcon": "./assets/icon.png",
@@ -89,6 +96,18 @@
               "prompt": "Which coins are trending today?",
               "tools_triggered": "get_trending_coins",
               "expected_behavior": "Returns the currently trending coins with their price and 24h change."
+            },
+            {
+              "description": "Portfolio value in another currency",
+              "prompt": "What are my 0.5 BTC and 2 ETH worth in euros?",
+              "tools_triggered": "list_reference_currencies, list_coins",
+              "expected_behavior": "Finds the Euro, gets both prices in EUR in one call, and shows the value per coin and the total."
+            },
+            {
+              "description": "Technical indicator",
+              "prompt": "What is the RSI of Bitcoin on the daily chart?",
+              "tools_triggered": "get_indicator",
+              "expected_behavior": "Returns Bitcoin's latest daily RSI and says whether it is overbought, oversold or neutral, without trading advice."
             }
           ],
           "negative": [
@@ -110,7 +129,7 @@
         "commerce_description": "This plugin does not sell products or process payments."
       },
       "publication": {
-        "release_notes": "A clearer listing for everyday crypto questions: live prices with charts, market reports, watchlist checks and coin research. The ChatGPT version now includes only the skills for these everyday tasks."
+        "release_notes": "A clearer listing for everyday crypto questions, and two new skills: portfolio value, which values the coins you type in in any currency, and technical analysis with RSI, MACD and moving averages. The market report now includes the Fear and Greed Index. The ChatGPT version includes only the skills for everyday use."
       }
     }
   }
