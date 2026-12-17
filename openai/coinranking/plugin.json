@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "coinranking",
-  "version": "0.5.0",
-  "description": "Live Bitcoin price, crypto prices, price history and market data from Coinranking, with skills for daily crypto reports, watchlist checks, coin research and building with the Coinranking API.",
+  "version": "0.6.0",
+  "description": "Live Bitcoin and crypto prices, charts, daily market reports and watchlist checks from Coinranking, plus a skill for building with the Coinranking API.",
   "author": {
     "name": "Coinranking",
     "url": "https://coinranking.com/api?utm_source=codex-plugin&utm_medium=plugin"
@@ -26,14 +26,20 @@
     "crypto-report",
     "scheduled-tasks",
     "automation",
-    "coinranking"
+    "coinranking",
+    "altcoins",
+    "memecoins",
+    "crypto-charts",
+    "top-gainers",
+    "bitcoin-dominance",
+    "fear-and-greed"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "Coinranking",
-        "shortDescription": "Bitcoin and crypto prices",
-        "longDescription": "Get the live Bitcoin price, crypto prices, price history and market data for every coin from Coinranking: market caps, rankings, top gainers and losers, trending coins, categories and global market stats. Ask for a daily crypto market report, check the coins on your watchlist for big moves, or research a coin with a price chart. Set the report or watchlist check up as a scheduled task and it arrives every morning or week without asking. Depending on your account, it also covers all history back to 2010, candles, technical indicators, the Fear and Greed Index and exchanges. Sign in with your Coinranking account; the tools only read market data. Developers also get help writing correct code against the Coinranking API, with the right endpoints, coin UUIDs, pagination, rate limits and error handling.",
+        "displayName": "Coinranking: Crypto Prices",
+        "shortDescription": "Live Bitcoin prices, charts and reports",
+        "longDescription": "Ask about any coin and get the live price, a chart and the key numbers from Coinranking. Coinranking has tracked crypto prices since 2017 and covers more than a million coins, from Bitcoin and Ethereum to new altcoins and memecoins.\n\nCheck the Bitcoin price in your own currency, see how a coin moved over a day, a year or since launch, and find today's top gainers, losers and trending coins. Look up the market cap, rank, supply and all-time high of any coin, or see the total crypto market cap and Bitcoin dominance.\n\nAsk for a crypto market report and get a short summary of what moved. Give ChatGPT the coins you follow and it tells you which ones moved most, or ask it to research one coin and get a clear profile with a price chart. Make the report or the watchlist check a scheduled task and it arrives every morning.\n\nDepending on your Coinranking account, you also get price history back to 2010, technical indicators, candles and the Fear and Greed Index. Sign in with your Coinranking account to connect. Coinranking only reads market data: it can't trade, move funds or see your wallets.",
         "developerName": "Coinranking",
         "category": "Finance",
         "capabilities": [
@@ -43,9 +49,9 @@
         "privacyPolicyURL": "https://support.coinranking.com/article/78-privacy-policy",
         "termsOfServiceURL": "https://support.coinranking.com/article/98-terms-conditions",
         "defaultPrompt": [
-          "What is the Bitcoin price in euros right now?",
-          "Give me a crypto market report for the last 24 hours.",
-          "Check BTC, ETH and SOL and tell me which moved more than 5% today."
+          "What's the Bitcoin price right now? Show me the 30-day chart.",
+          "Give me today's crypto market report with the top gainers and losers.",
+          "Check BTC, ETH and SOL every morning and tell me if one moved more than 5%."
         ],
         "supportURL": "https://support.coinranking.com",
         "composerIcon": "./assets/icon.png",
@@ -104,7 +110,7 @@
         "commerce_description": "This plugin does not sell products or process payments."
       },
       "publication": {
-        "release_notes": "Adds three skills for everyday use: a crypto market report, a watchlist check that flags big movers, and coin research with a price chart. The report and watchlist check also work as scheduled tasks. Includes live crypto market data from Coinranking through a read-only MCP server with Coinranking sign-in, and a skill for writing code against the Coinranking API."
+        "release_notes": "A clearer listing for everyday crypto questions: live prices with charts, market reports, watchlist checks and coin research. The ChatGPT version now includes only the skills for these everyday tasks."
       }
     }
   }
