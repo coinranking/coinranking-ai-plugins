@@ -1,0 +1,16 @@
+{
+  "leave_out": [
+    "coinranking-api"
+  ],
+  "connector_sentence": {
+    "from": "Tell the user to add the [Coinranking connector](https://claude.ai/directory/coinranking) from the Claude directory and sign in to their Coinranking account, then ask again.",
+    "to": "Tell the user the Coinranking tools aren't connected, ask them to connect Coinranking and sign in to their Coinranking account, then ask again."
+  },
+  "description_leads": {
+    "crypto-market-report": "A short crypto market report: total market cap, Bitcoin dominance, Bitcoin and Ethereum, top gainers and losers, trending coins and the Fear and Greed Index. Works as a daily scheduled task.",
+    "watchlist-check": "Checks all the coins you follow at once and flags the ones that moved most. Works as a daily scheduled task.",
+    "coin-research": "A clear profile of any coin: price, market cap, rank, supply, all-time high and a price chart.",
+    "portfolio-value": "Shows what your crypto is worth in any currency from the amounts you type in, without connecting a wallet.",
+    "technical-analysis": "Reads RSI, MACD, moving averages and recent highs and lows for any coin and explains them in plain words."
+  }
+}

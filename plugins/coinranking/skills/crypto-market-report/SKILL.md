@@ -5,7 +5,8 @@ description: >-
   crypto market today", "daily crypto report", "morning market update", "what moved
   in crypto this week", including when it runs as a scheduled task. Builds a short
   report from live Coinranking data: total market cap, Bitcoin dominance, Bitcoin
-  and Ethereum price, top gainers and losers, and trending coins.
+  and Ethereum price, top gainers and losers, trending coins and market sentiment
+  (the Fear and Greed Index).
 when_to_use: >-
   For example "give me a crypto market update", "daily crypto report at 8am",
   "weekly crypto recap every Monday", "what happened in crypto overnight".
@@ -13,7 +14,7 @@ when_to_use: >-
 
 # Crypto market report
 
-A short, factual overview of the crypto market from the Coinranking tools. It works the same in a chat and in a scheduled task. Each tool call counts as one API request on the user's plan, so a report uses about six.
+A short, factual overview of the crypto market from the Coinranking tools. It works the same in a chat and in a scheduled task. Each tool call counts as one API request on the user's plan, so a report uses about six or seven.
 
 ## If the tools are missing
 
@@ -30,6 +31,7 @@ Use 24h for a daily or "today" report, 7d for a weekly one. If the user asked fo
 3. `list_coins` with `orderBy: change`, `orderDirection: desc`, `limit: 5`, `minMarketCap: 100000000`: top gainers. The market cap floor keeps tiny coins out.
 4. The same call with `orderDirection: asc`: top losers.
 5. `get_trending_coins` with `limit: 5`.
+6. `get_fear_and_greed` with `timePeriod: 7d`, `interval: day` and `maxPoints: 8`: market sentiment now and over the week. This tool is on the Growth plan; smaller plans get 5 previews a day, which is enough for a daily report. If the call is refused because of the plan, leave sentiment out and don't retry.
 
 If the user named coins they follow, add one `list_coins` call with their `uuids` (find unknown ones with `search` once and reuse the UUID).
 
@@ -38,6 +40,7 @@ If the user named coins they follow, add one `list_coins` call with their `uuids
 Keep it scannable, in this order:
 
 - **Market:** total market cap and its change, Bitcoin dominance.
+- **Sentiment:** the Fear and Greed value and its label (for example "20, Extreme Fear"), and how it changed over the week.
 - **Bitcoin and Ethereum:** price and change.
 - **Gainers** and **losers:** name, symbol, change, price.
 - **Trending:** names only, unless something stands out.
