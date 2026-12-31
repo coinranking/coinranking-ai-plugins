@@ -15,6 +15,8 @@ It also has ready-made skills for everyday use, in a chat or as a scheduled task
 - "Give me a crypto market report for the last 24 hours"
 - "Check BTC, ETH and SOL and tell me which moved more than 5%"
 - "Research Chainlink"
+- "What are my 0.5 BTC and 2 ETH worth in euros?"
+- "Give me a technical analysis of Bitcoin on the daily chart"
 
 You can also just ask for data, such as "What is the price of Bitcoin in euros?" or "Which coins gained most today?". The agent then fetches it through the Coinranking MCP server instead of writing code.
 
@@ -50,6 +52,8 @@ The MCP server needs no key. The first time your agent uses it, it asks you to s
 | `crypto-market-report` skill | A short market report: total market cap, Bitcoin dominance, Bitcoin and Ethereum, top gainers and losers, trending coins. Works well as a daily or weekly scheduled task. |
 | `watchlist-check` skill | Prices and changes for the coins you follow in one call, with big movers flagged. |
 | `coin-research` skill | A factual profile of one coin, or a comparison of a few: numbers, all-time high, price chart, category and links. |
+| `portfolio-value` skill | What the amounts you type in are worth, in any currency, with the change over a period. No wallet or exchange login needed. |
+| `technical-analysis` skill | RSI, MACD, moving averages, ATR, Supertrend and recent highs and lows for a coin, explained in plain words without trading advice. |
 | `coinranking-api` skill | Loads automatically when you work on crypto data or Coinranking API code. Covers auth, UUIDs, every endpoint and its plan, credits, pagination, errors and streaming. |
 | `coinranking` MCP server | Read-only tools that fetch live data: search, coin details, prices, price history, market stats, trending coins, categories, and on the Growth plan candles, exchanges and indicators. Hosted by Coinranking at `https://mcp.coinranking.com/mcp`. In Claude it's the Coinranking connector, which you add next to this plugin; in Codex and ChatGPT the plugin brings it along. [Documentation](https://coinranking.com/api/documentation/mcp?utm_source=github&utm_medium=ai-plugins). |
 
